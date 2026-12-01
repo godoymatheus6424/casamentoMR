@@ -1123,3 +1123,52 @@ body.fin-mode .attach-label { text-transform: none; letter-spacing: 0; font-size
   padding: 10px 10px 10px 16px; border-radius: 999px; background: #1c1c1e; color: #fff; font: 500 14px/1.2 system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
 .update-bar button { border: 0; border-radius: 999px; background: #0a84ff; color: #fff; font: 600 13px/1 system-ui, sans-serif; padding: 9px 14px; cursor: pointer; }
 .fin-version { opacity: .8; }
+
+/* ---------- Casa nova (enxoval por cômodo) ---------- */
+.house-switch { margin-bottom: 14px; }
+.house-switch button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; font-size: 13.5px; font-weight: 500; }
+.house-plan { display: grid; gap: 18px; align-items: start; }
+.house-map { min-width: 0; }
+.plan { display: block; width: 100%; height: auto; margin: 0 auto; }
+.plan-wide { display: none; }
+.plan-tall { max-width: 460px; }
+.plan-room { cursor: pointer; outline: none; }
+.plan-floor { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+.plan-fill { fill: var(--ok); transition: fill-opacity .3s; }
+.plan-furn { fill: none; stroke: var(--muted); stroke-width: 1.4; opacity: .45; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.plan-hl { fill: none; stroke: var(--accent); stroke-width: 3; opacity: 0; transition: opacity .15s; }
+.plan-room:hover .plan-hl { opacity: .45; }
+.plan-room:focus-visible .plan-hl, .plan-room.on .plan-hl { opacity: 1; }
+.plan-room.on .plan-floor { fill: var(--surface-2); }
+.plan-wall { fill: none; stroke: var(--ink-2); stroke-width: 6; pointer-events: none; }
+.plan-name { font-family: var(--serif); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; }
+.plan-meta { font-family: var(--sans); font-size: 12.5px; fill: var(--muted); pointer-events: none; }
+.plan-meta .plan-warn, .plan-meta.plan-warn { fill: var(--warn); }
+.plan-meta .plan-ok, .plan-meta.plan-ok { fill: var(--ok); }
+.house-legend { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+.house-legend i { width: 28px; height: 8px; flex: none; background: linear-gradient(90deg, var(--surface-3), var(--ok)); border-radius: var(--pill); }
+.house-panel { min-width: 0; scroll-margin-top: 12px; }
+.house-room-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.house-room-head h2 { flex: 1; font-family: var(--serif); font-size: 26px; font-weight: 500; min-width: 0; }
+.house-sub { color: var(--muted); font-size: 13.5px; margin: -4px 4px 10px; }
+.house-room-bar { margin-top: 8px; max-width: 320px; }
+.house-rooms .row > .ic { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.house-qty { color: var(--muted); font-weight: 400; font-size: .9em; white-space: nowrap; }
+.house-link { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); }
+.house-link:hover { text-decoration: underline; }
+@media (min-width: 700px) {
+  .plan-tall { display: none; }
+  .plan-wide { display: block; }
+  .plan-wide .plan-name { font-size: 19px; }
+  .plan-wide .plan-meta { font-size: 13.5px; }
+}
+@media (min-width: 1100px) {
+  .house-groups { columns: 2; column-gap: 20px; }
+  .house-groups { margin-top: 18px; }
+  .house-groups .group { break-inside: avoid; margin: 0 0 18px; }
+}
+/* Telas largas: planta à esquerda (fica parada) e o cômodo escolhido à direita */
+@media (min-width: 1280px) {
+  .house-plan { grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr); gap: 28px; }
+  .house-map { position: sticky; top: 24px; }
+}

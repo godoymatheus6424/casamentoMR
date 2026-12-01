@@ -48,6 +48,7 @@ export function renderFinShell(app) {
         <div id="fin-side-couple"></div>
         <a href="#/fin/ajustes" data-side="ajustes">${icon('settings')}<span>Ajustes</span></a>
         <a href="#/inicio" class="fin-side-wedding">${icon('heart')}<span>Casamento</span>${icon('chevron')}</a>
+        <a href="#/casa" class="fin-side-wedding fin-side-house">${icon('sofa')}<span>Casa nova</span>${icon('chevron')}</a>
         <button type="button" data-logout>${icon('logout')}<span>Sair</span></button>
       </div>
     </aside>

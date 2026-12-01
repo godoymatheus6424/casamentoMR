@@ -13,6 +13,7 @@ import timeline from './views/timeline.js';
 import documents from './views/documents.js';
 import notes from './views/notes.js';
 import gifts from './views/gifts.js';
+import house from './views/house.js';
 import settings, { deleteMyAccount } from './views/settings.js';
 import { PLANNER_ROUTES, PLANNER_TABS } from './views/planner.js';
 import { isFinHash, renderFinShell, renderFinView, leaveFin } from './fin/shell.js';
@@ -29,6 +30,7 @@ const COUPLE_ROUTES = [
   { id: 'documentos', label: 'Documentos', icon: 'file', view: documents },
   { id: 'anotacoes', label: 'Anotações', icon: 'note', view: notes },
   { id: 'presentes', label: 'Presentes', icon: 'gift', view: gifts },
+  { id: 'casa', label: 'Casa nova', icon: 'sofa', view: house },
   { id: 'config', label: 'Configurações', icon: 'settings', view: settings },
 ];
 const COUPLE_TABS = ['inicio', 'tarefas', 'fornecedores', 'convidados'];

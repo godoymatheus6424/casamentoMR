@@ -59,10 +59,10 @@ const LOGIN_MAX_PER_IP = 10;      // tentativas por IP a cada 15 min
 const LOCK_AFTER = 5;             // falhas seguidas por usuário
 const LOCK_TIME = 15 * MIN;
 
-const COLLECTIONS = new Set(['vendors', 'payments', 'budget', 'tasks', 'guests', 'tables', 'timeline', 'gifts', 'notes']);
+const COLLECTIONS = new Set(['vendors', 'payments', 'budget', 'tasks', 'guests', 'tables', 'timeline', 'gifts', 'notes', 'house']);
 const FILE_CATEGORIES = new Set(['contrato', 'orcamento', 'comprovante', 'inspiracao', 'documento', 'outros']);
 // Assessoria: só consulta (a única escrita são as anotações para os noivos). Vê fornecedores (com contatos), contratos e documentos, convidados, mesas e cronograma.
-// Nada financeiro (orçamento, pagamentos, valores, comprovantes) e nada pessoal dos noivos (tarefas, anotações, presentes).
+// Nada financeiro (orçamento, pagamentos, valores, comprovantes) e nada pessoal dos noivos (tarefas, anotações, presentes, casa nova).
 const PLANNER_FILE_CATS = new Set(['contrato', 'documento', 'inspiracao', 'outros']);
 const PLANNER_READONLY = 'O acesso da assessoria é só para consulta (e anotações para os noivos). Para mudar algo, fale com os noivos.';
 // A assessoria escreve anotações para os noivos: cria, edita e exclui só as anotações da assessoria.

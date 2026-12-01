@@ -474,6 +474,7 @@ kbd { font: 600 11px/1 var(--sans); padding: 3px 6px; border-radius: 6px; backgr
   .fin-side-switch span { flex: 1; }
   .fin-side-wedding span { flex: 1; }
   .fin-side-wedding .ic:first-child { color: var(--f-pink) !important; }
+  .fin-side-house .ic:first-child { color: var(--f-orange) !important; }
   .fin-side-wedding .ic:last-child { width: 15px; height: 15px; }
 
   .fin-main { max-width: none; margin: 0; padding: 26px 36px 48px; }

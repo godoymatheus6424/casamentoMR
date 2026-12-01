@@ -1,6 +1,6 @@
 import { api, setWorkspace } from './api.js';
 
-export const COLLS = ['vendors', 'payments', 'budget', 'tasks', 'guests', 'tables', 'timeline', 'gifts', 'notes'];
+export const COLLS = ['vendors', 'payments', 'budget', 'tasks', 'guests', 'tables', 'timeline', 'gifts', 'notes', 'house'];
 
 export const state = {
   status: null,      // /api/status: cadastro aberto, preços, dias de teste…
