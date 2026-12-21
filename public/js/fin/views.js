@@ -836,7 +836,7 @@ function mais() {
       ${item('#/fin/ajustes', 'settings', 'gray', 'Ajustes')}
       <button type="button" class="fin-row" data-act="export"><span class="fin-add-ic sm gray">${icon('download')}</span><span class="fin-row-main"><span class="fin-row-title">Exportar planilha (CSV)</span></span>${icon('chevron')}</button>
     </div>
-    <div class="fin-card fin-list">${item('#/inicio', 'heart', 'pink', 'Casamento', 'Planejamento')}${item('#/casa', 'sofa', 'orange', 'Casa nova', 'Enxoval')}</div>
+    <div class="fin-card fin-list">${item('#/inicio', 'heart', 'pink', 'Casamento', 'Planejamento')}${item('#/casa', 'sofa', 'orange', 'Casa nova', 'Enxoval')}${item('#/entre-paginas', 'book', 'brown', 'Entre páginas', 'Estudo bíblico')}</div>
     <div class="fin-card fin-list">
       <button type="button" class="fin-row" data-act="logout"><span class="fin-add-ic sm red">${icon('logout')}</span><span class="fin-row-main"><span class="fin-row-title red">Sair</span></span><span class="fin-row-detail">${state.user?.name || ''}</span></button>
     </div>

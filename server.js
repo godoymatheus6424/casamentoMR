@@ -13,6 +13,7 @@ import { BUDGET_CATEGORIES, TASK_TEMPLATE } from './public/js/seed.js';
 import { openDb, helpers, workspaceAccess, PLAN_LABELS, MANAGER_ROLES } from './lib/db.js';
 import { sendMail, emailLayout } from './lib/mail.js';
 import { paymentsCalendar } from './lib/ics.js';
+import { makeEntrePaginas, PERSONAGENS as EP_PERSONAGENS, ROTEIRO as EP_ROTEIRO } from './lib/entre-paginas/index.js';
 
 // ---------------------------------------------------------------------------
 // Configuração (variáveis de ambiente opcionais)
@@ -1438,6 +1439,46 @@ route('POST', '/api/atalho', async ({ req, res }) => {
   const where = card ? `cartão ${card.name}` : acc.name;
   textReply(res, 201, `${kind === 'income' ? 'Recebimento' : 'Gasto'} de ${brl(amount)} lançado: ${description}${cat ? ` (${cat.name})` : ''} · ${where}`);
 }, { auth: false });
+
+// ---------------------------------------------------------------------------
+// Entre páginas: estudo bíblico semanal do casal (roleta de personagens). Os dados são do casamento, para os
+// dois noivos verem a mesma rodada, mas só os noivos entram (como nas finanças). O sorteio é feito aqui
+// (lib/entre-paginas). As lembranças são texto do casal: não vão para logs nem para o backup do casamento.
+// ---------------------------------------------------------------------------
+const EP = makeEntrePaginas({ S, tx, today: () => todayBR(), HttpError });
+const EP_CONTENT = JSON.stringify({ personagens: EP_PERSONAGENS, roteiro: EP_ROTEIRO });
+function checkEp(session) {
+  if (!MANAGER_ROLES.has(session.role)) throw new HttpError(403, 'O Entre páginas é só dos noivos.');
+}
+route('GET', '/api/ep/conteudo', ({ res, session }) => {
+  checkEp(session);
+  res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(EP_CONTENT), 'Cache-Control': 'private, no-cache' });
+  res.end(EP_CONTENT);
+});
+route('GET', '/api/ep', ({ res, session }) => {
+  checkEp(session);
+  send(res, 200, EP.state(session.workspace_id, session.user_id));
+});
+route('POST', '/api/ep/giro', async ({ req, res, session }) => {
+  checkEp(session);
+  send(res, 200, EP.spin(session.workspace_id, session.user_id, await readJson(req)));
+});
+route('POST', '/api/ep/de-novo/roleta', async ({ req, res, session }) => {
+  checkEp(session);
+  send(res, 200, EP.redrawWheel(session.workspace_id, session.user_id, await readJson(req)));
+});
+route('POST', '/api/ep/de-novo', async ({ req, res, session }) => {
+  checkEp(session);
+  send(res, 200, EP.redraw(session.workspace_id, session.user_id, await readJson(req)));
+});
+route('POST', '/api/ep/concluir', async ({ req, res, session }) => {
+  checkEp(session);
+  send(res, 200, EP.conclude(session.workspace_id, session.user_id, await readJson(req)));
+});
+route('POST', '/api/ep/ciclo', async ({ req, res, session }) => {
+  checkEp(session);
+  send(res, 200, EP.newCycle(session.workspace_id, session.user_id, await readJson(req)));
+});
 
 // ---------------------------------------------------------------------------
 // Pagamentos na agenda (arquivo .ics)

@@ -1,0 +1,43 @@
+{
+  "titulo": "Entre páginas",
+  "participantes": [
+    "Matheus",
+    "Rafa"
+  ],
+  "perguntas": [
+    "Quem eu conheci? Como contaria a história dessa pessoa em um minuto?",
+    "Qual foi a escolha ou o feito que mais me chamou a atenção?",
+    "O que eu achei mais legal de descobrir? Quero te mostrar um versículo.",
+    "O que aprendi sobre Jeová com esse relato?",
+    "O que eu quero imitar ou evitar? Em que situação desta semana isso pode me ajudar?"
+  ],
+  "paraQuemEscuta": "Por que essa parte tocou você?",
+  "perguntasSurpresa": [
+    "Se você pudesse fazer uma pergunta a essa pessoa, qual seria?",
+    "Que detalhe você só percebeu depois de ler o Perspicaz?",
+    "Se essa história tivesse um título dado por você, qual seria?",
+    "Que parte você gostaria de ter visto de perto?",
+    "Qual palavra do texto fez você parar para pensar?",
+    "Qual dos dois relatos mais combina com o que você precisava ouvir esta semana?",
+    "Que qualidade dessa história você já percebeu em mim? Quando?",
+    "Que gesto de carinho inspirado nessa história caberia na nossa semana?",
+    "Se você fosse contar essa história em Libras, qual cena escolheria primeiro?",
+    "O que surpreendeu você na reação de alguém desse relato?",
+    "Se você fosse consolar um amigo, que versículo dessa história usaria?",
+    "Que detalhe da outra história você gostaria de pesquisar depois?"
+  ],
+  "brincadeira": "Guardem um detalhe em segredo. Antes de ler o versículo, deem duas pistas para o outro tentar descobrir o que surpreendeu vocês.",
+  "semanaCorrida": "Cada um lê um versículo e completa a frase “O que me fez bem nesse texto foi…”. Se quiserem, continuem com os mesmos personagens na semana seguinte.",
+  "fontes": [
+    {
+      "titulo": "Como ter um namoro que leve a uma boa decisão?",
+      "publicacao": "A Sentinela, maio de 2024, parágrafo 8",
+      "url": "https://www.jw.org/pt/biblioteca/revistas/sentinela-estudo-maio-2024/Como-ter-um-namoro-que-leve-a-uma-boa-decis%C3%A3o/"
+    },
+    {
+      "titulo": "Como tornar a leitura da Bíblia agradável?",
+      "publicacao": "Despertai!, abril de 2009",
+      "url": "https://wol.jw.org/pt/wol/d/r5/lp-t/102009128"
+    }
+  ]
+}

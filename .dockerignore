@@ -5,3 +5,7 @@ node_modules
 *.md
 iniciar.bat
 client_secret_*.json
+# Entre páginas: pacote de referência e testes ficam só no desenvolvimento
+entre-paginas
+Entre-Paginas-Claude.zip
+tests
